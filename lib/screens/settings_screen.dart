@@ -90,7 +90,7 @@ class _QuoteOfDaySettingsScreenState extends State<QuoteOfDaySettingsScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              '✅ Daily quote enabled at ${_selectedTime.format(context)}',
+              '✅ Tageskurs aktiviert bei ${_selectedTime.format(context)}',
             ),
             backgroundColor: Colors.green,
             behavior: SnackBarBehavior.floating,
@@ -106,26 +106,26 @@ class _QuoteOfDaySettingsScreenState extends State<QuoteOfDaySettingsScreen> {
         if (errorMessage.contains('Exact alarm permission')) {
           // Exact alarm permission needed
           await _showPermissionDialog(
-            'Permission Required',
-            'To receive daily quotes at exact times, you need to enable "Alarms & reminders" permission in your device settings.\n\n'
-            'Steps:\n'
-            '1. Tap "Open Settings"\n'
-            '2. Find "Alarms & reminders"\n'
-            '3. Enable the permission\n'
-            '4. Return to the app',
+            'Berechtigung erforderlich',
+            'Um tägliche Zitate zu genauen Zeiten zu erhalten, müssen Sie die Berechtigung "Alarme & Erinnerungen" in den Geräteeinstellungen aktivieren.\n\n'
+            'Schritte:\n'
+            '1. Tippen Sie auf "Einstellungen öffnen"\n'
+            '2. Finden Sie "Alarme & Erinnerungen"\n'
+            '3. Aktivieren Sie die Berechtigung\n'
+            '4. Kehren Sie zur App zurück',
           );
         } else if (errorMessage.contains('Notification permission')) {
           // Notification permission needed
           await _showPermissionDialog(
-            'Notification Permission Required',
-            'Please enable notification permission to receive daily quotes.',
+            'Benachrichtigungsberechtigung erforderlich',
+            'Bitte aktivieren Sie die Benachrichtigungsberechtigung, um tägliche Zitate zu erhalten.',
           );
         } else {
           // Other errors
           if (mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text('❌ Failed to enable: ${e.toString()}'),
+                content: Text('❌ Aktivieren fehlgeschlagen: ${e.toString()}'),
                 backgroundColor: Colors.red,
                 behavior: SnackBarBehavior.floating,
                 duration: const Duration(seconds: 5),
@@ -144,7 +144,7 @@ class _QuoteOfDaySettingsScreenState extends State<QuoteOfDaySettingsScreen> {
       
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Daily quote disabled'),
+          content: Text('Tägliches Zitat deaktiviert'),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -197,7 +197,7 @@ class _QuoteOfDaySettingsScreenState extends State<QuoteOfDaySettingsScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(
-                '✅ Time updated to ${picked.format(context)}',
+                '✅ Zeit aktualisiert auf ${picked.format(context)}',
               ),
               backgroundColor: Colors.green,
               behavior: SnackBarBehavior.floating,
@@ -208,7 +208,7 @@ class _QuoteOfDaySettingsScreenState extends State<QuoteOfDaySettingsScreen> {
           
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text('❌ Failed to update time: ${e.toString()}'),
+              content: Text('❌ Aktualisieren der Zeit fehlgeschlagen: ${e.toString()}'),
               backgroundColor: Colors.red,
               behavior: SnackBarBehavior.floating,
             ),
@@ -237,7 +237,7 @@ class _QuoteOfDaySettingsScreenState extends State<QuoteOfDaySettingsScreen> {
     
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
-        content: Text('🔔 Test notification sent! Tap it to view the quote.'),
+        content: Text('🔔 Testbenachrichtigung gesendet! Tippen Sie darauf, um das Zitat anzuzeigen.'),
         behavior: SnackBarBehavior.floating,
         duration: Duration(seconds: 3),
       ),
@@ -253,7 +253,7 @@ class _QuoteOfDaySettingsScreenState extends State<QuoteOfDaySettingsScreen> {
     return Scaffold(
       backgroundColor: colorScheme.surface,
       appBar: AppBar(
-        title: const Text('Quote of the Day'),
+        title: const Text('Zitat des Tages'),
         elevation: 0,
       ),
       body: _isLoading
@@ -289,7 +289,7 @@ class _QuoteOfDaySettingsScreenState extends State<QuoteOfDaySettingsScreen> {
                         ),
                         SizedBox(height: Responsive.padding(context, 12)),
                         Text(
-                          'Daily Inspiration',
+                          'Tägliche Inspiration',
                           style: textTheme.headlineMedium?.copyWith(
                             color: colorScheme.onPrimaryContainer,
                             fontWeight: FontWeight.bold,
@@ -297,7 +297,7 @@ class _QuoteOfDaySettingsScreenState extends State<QuoteOfDaySettingsScreen> {
                         ),
                         SizedBox(height: Responsive.padding(context, 8)),
                         Text(
-                          'Receive a motivational quote every day',
+                          'Erhalten Sie jeden Tag ein motivierendes Zitat',
                           style: textTheme.bodyMedium?.copyWith(
                             color: colorScheme.onPrimaryContainer,
                           ),
@@ -324,13 +324,13 @@ class _QuoteOfDaySettingsScreenState extends State<QuoteOfDaySettingsScreen> {
                             value: _isEnabled,
                             onChanged: _toggleNotification,
                             title: Text(
-                              'Daily Quote Notification',
+                              'Tägliche Zitatbenachrichtigung',
                               style: textTheme.titleLarge?.copyWith(
                                 color: colorScheme.onSurface,
                               ),
                             ),
                             subtitle: Text(
-                              _isEnabled ? 'Enabled' : 'Disabled',
+                              _isEnabled ? 'Aktiviert' : 'Deaktiviert',
                               style: textTheme.bodyMedium?.copyWith(
                                 color: colorScheme.onSurfaceVariant,
                               ),
@@ -382,7 +382,7 @@ class _QuoteOfDaySettingsScreenState extends State<QuoteOfDaySettingsScreen> {
                               ),
                             ),
                             title: Text(
-                              'Notification Time',
+                              'Benachrichtigungszeit',
                               style: textTheme.titleMedium?.copyWith(
                                 color: colorScheme.onSurface,
                               ),
@@ -410,7 +410,7 @@ class _QuoteOfDaySettingsScreenState extends State<QuoteOfDaySettingsScreen> {
                           child: OutlinedButton.icon(
                             onPressed: _testNotification,
                             icon: const Icon(Icons.send),
-                            label: const Text('Test Notification'),
+                            label: const Text('Testbenachrichtigung'),
                             style: OutlinedButton.styleFrom(
                               padding: EdgeInsets.all(Responsive.padding(context, 16)),
                               side: BorderSide(
@@ -450,7 +450,7 @@ class _QuoteOfDaySettingsScreenState extends State<QuoteOfDaySettingsScreen> {
                                   ),
                                   SizedBox(width: Responsive.padding(context, 8)),
                                   Text(
-                                    'How it works',
+                                    'Wie es funktioniert',
                                     style: textTheme.titleMedium?.copyWith(
                                       color: colorScheme.onTertiaryContainer,
                                       fontWeight: FontWeight.bold,
@@ -462,25 +462,25 @@ class _QuoteOfDaySettingsScreenState extends State<QuoteOfDaySettingsScreen> {
                               _buildInfoItem(
                                 context,
                                 Icons.check_circle_outline,
-                                'You will receive a random inspirational quote at your chosen time',
+                                'Sie erhalten zu Ihrer gewählten Zeit ein zufälliges inspirierendes Zitat',
                               ),
                               SizedBox(height: Responsive.padding(context, 12)),
                               _buildInfoItem(
                                 context,
                                 Icons.phone_android,
-                                'Notifications work even when the app is closed',
+                                'Benachrichtigungen funktionieren auch, wenn die App geschlossen ist',
                               ),
                               SizedBox(height: Responsive.padding(context, 12)),
                               _buildInfoItem(
                                 context,
                                 Icons.schedule,
-                                'You can change the time anytime',
+                                'Sie können die Zeit jederzeit ändern',
                               ),
                               SizedBox(height: Responsive.padding(context, 12)),
                               _buildInfoItem(
                                 context,
                                 Icons.settings,
-                                'Make sure "Alarms & reminders" permission is enabled in your device settings (required for Android 12+)',
+                                'Stellen Sie sicher, dass die Berechtigung "Alarme & Erinnerungen" in den Geräteeinstellungen aktiviert ist (erforderlich für Android 12+)',
                               ),
                             ],
                           ),

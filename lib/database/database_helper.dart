@@ -16,7 +16,7 @@ class DatabaseHelper {
 
   Future<Database> get database async {
     if (_database != null) return _database!;
-    _database = await _initDB('life_quotes_english.db');
+    _database = await _initDB('german_quote.db');
     return _database!;
   }
 
@@ -297,7 +297,7 @@ class DatabaseHelper {
   Future<void> deleteDatabase() async {
     try {
       final dbPath = await getDatabasesPath();
-      final path = join(dbPath, 'life_quotes.db');
+      final path = join(dbPath, 'german_quote.db');
 
       await databaseFactory.deleteDatabase(path);
       _database = null;

@@ -362,7 +362,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
                 );
               },
               iconSize: Responsive.fontSize(context, 24),
-              tooltip: 'Quote of the Day',
+              tooltip: 'Zitat des Tages',
             ),
           
           if (!_isSearching) const ThemeToggleButton(),
@@ -382,7 +382,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
               });
             },
             iconSize: Responsive.fontSize(context, 24),
-            tooltip: _isSearching ? 'Close Search' : 'Search',
+            tooltip: _isSearching ? 'Suche schließen' : 'Suche',
           ),
         ],
       ),
@@ -416,11 +416,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
                 items: const [
                   BottomNavigationBarItem(
                     icon: Icon(Icons.category),
-                    label: 'Categories',
+                    label: 'Kategorien',
                   ),
                   BottomNavigationBarItem(
                     icon: Icon(Icons.favorite),
-                    label: 'Favorites',
+                    label: 'Favoritinnen',
                   ),
                 ],
               ),
@@ -433,7 +433,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
 
   Widget _buildTitle() {
     return Text(
-      _selectedIndex == 0 ? 'Life Quote' : 'Favorites',
+      _selectedIndex == 0 ? 'Leben Sprüche' : 'Favoritinnen',
     );
   }
 
@@ -594,7 +594,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
               onPressed: _loadMoreSearchResults,
               icon: const Icon(Icons.expand_more),
               label: Text(
-                'Load More (${_totalSearchResults - _searchResults.length} remaining)',
+                'Mehr laden (${_totalSearchResults - _searchResults.length} verbleibend)',
                 style: TextStyle(
                   fontSize: Responsive.fontSize(context, 14),
                 ),
@@ -731,7 +731,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 Text(
-                  'Life Quotes',
+                  'Leben Sprüche',
                   style: textTheme.headlineMedium?.copyWith(
                     color: colorScheme.onPrimary,
                     fontWeight: FontWeight.bold,
@@ -739,7 +739,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Inspire your day',
+                  'Lass dich für deinen Tag inspirieren',
                   style: textTheme.bodyMedium?.copyWith(
                     color: colorScheme.onPrimary.withValues(alpha: 0.8),
                   ),
@@ -750,7 +750,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
           
           ListTile(
             leading: const Icon(Icons.category),
-            title: const Text('Categories'),
+            title: const Text('Kategorien'),
             selected: _selectedIndex == 0,
             onTap: () {
               setState(() => _selectedIndex = 0);
@@ -760,7 +760,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
           
           ListTile(
             leading: const Icon(Icons.favorite),
-            title: const Text('Favorites'),
+            title: const Text('Favoritinnen'),
             selected: _selectedIndex == 1,
             onTap: () {
               setState(() => _selectedIndex = 1);
@@ -772,8 +772,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
           
           ListTile(
             leading: const Icon(Icons.notifications_active),
-            title: const Text('Quote of the Day'),
-            subtitle: const Text('Daily notification'),
+            title: const Text('Zitat des Tages'),
+            subtitle: const Text('Tägliche Benachrichtigung'),
             onTap: () {
               Navigator.pop(context);
               Navigator.push(
@@ -1285,7 +1285,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
               },
               icon: const Icon(Icons.refresh),
               label: Text(
-                'Try Again',
+                'Erneut versuchen',
                 style: TextStyle(fontSize: Responsive.fontSize(context, 14)),
               ),
             ),
@@ -1370,7 +1370,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
           ),
           SizedBox(height: Responsive.padding(context, 16)),
           Text(
-            'No categories available',
+            'Keine Kategorien verfügbar',
             style: textTheme.headlineSmall,
           ),
           SizedBox(height: Responsive.padding(context, 16)),
@@ -1380,7 +1380,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin, 
               _loadRandomQuotesForPager();
             },
             icon: const Icon(Icons.refresh),
-            label: const Text('Reload'),
+            label: const Text('Neu laden'),
           ),
         ],
       ),

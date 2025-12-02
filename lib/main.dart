@@ -131,7 +131,7 @@ class MyApp extends StatelessWidget {
           return MaterialApp(
             // ✅ Add navigator key for global navigation
             navigatorKey: navigatorKey,
-            title: 'Life Quote',
+            title: 'Leben Sprüche',
             debugShowCheckedModeBanner: false,
             theme: AppTheme.lightTheme,
             darkTheme: AppTheme.darkTheme,

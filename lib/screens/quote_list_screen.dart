@@ -341,7 +341,7 @@ class _QuoteListScreenState extends State<QuoteListScreen> {
               },
               icon: const Icon(Icons.refresh),
               label: Text(
-                'Try Again',
+                'Versuchen Sie es erneut',
                 style: TextStyle(fontSize: Responsive.fontSize(context, 14)),
               ),
             ),
@@ -369,14 +369,14 @@ class _QuoteListScreenState extends State<QuoteListScreen> {
             ),
             SizedBox(height: Responsive.padding(context, 16)),
             Text(
-              'No quotes found',
+              'Keine Zitate gefunden',
               style: textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
             ),
             SizedBox(height: Responsive.padding(context, 8)),
             Text(
-              'Try another category',
+              'Versuchen Sie eine andere Kategorie',
               style: textTheme.bodyMedium,
             ),
           ],

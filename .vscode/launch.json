@@ -6,18 +6,18 @@
     "configurations": [
         
         {
-            "name": "life_quote_app",
+            "name": "german_quote_app",
             "request": "launch",
             "type": "dart"
         },
         {
-            "name": "life_quote_app (profile mode)",
+            "name": "german_quote_app (profile mode)",
             "request": "launch",
             "type": "dart",
             "flutterMode": "profile"
         },
         {
-            "name": "life_quote_app (release mode)",
+            "name": "german_quote_app (release mode)",
             "request": "launch",
             "type": "dart",
             "flutterMode": "release"

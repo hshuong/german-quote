@@ -1,4 +1,4 @@
-# life_quote_app
+# leben sprüche
 
 A new Flutter project.
 

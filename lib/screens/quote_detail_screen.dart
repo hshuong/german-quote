@@ -113,7 +113,7 @@ class _QuoteDetailScreenState extends State<QuoteDetailScreen>
                 color: colorScheme.onInverseSurface, // ✅ Use theme color
               ),
               const SizedBox(width: 8),
-              Text(newStatus ? 'Added to favorites' : 'Removed from favorites'),
+              Text(newStatus ? 'Zu Favoriten hinzugefügt' : 'Aus Favoriten entfernt'),
             ],
           ),
           duration: const Duration(seconds: 1),
@@ -142,7 +142,7 @@ class _QuoteDetailScreenState extends State<QuoteDetailScreen>
             children: [
               Icon(Icons.check_circle, color: colorScheme.onInverseSurface), // ✅ Use theme
               const SizedBox(width: 8),
-              const Text('Quote copied to clipboard!'),
+              const Text('Zitat in die Zwischenablage kopiert!'),
             ],
           ),
           duration: const Duration(seconds: 2),
@@ -158,7 +158,7 @@ class _QuoteDetailScreenState extends State<QuoteDetailScreen>
     final colorScheme = Theme.of(context).colorScheme; // ✅ Get color scheme
     final quote = quotes[currentIndex];
     final textToShare =
-        '${quote.text}\n\n- ${quote.author}\n\n📱 Shared from Life Quotes App';
+        '${quote.text}\n\n- ${quote.author}\n\n📱 Geteilt aus der App für Lebensweisheiten.';
     HapticFeedback.selectionClick();
 
     try {
@@ -167,7 +167,7 @@ class _QuoteDetailScreenState extends State<QuoteDetailScreen>
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: const Text('Failed to share quote'),
+            content: const Text('Fehler beim Teilen des Zitats'),
             backgroundColor: colorScheme.error, // ✅ Use theme
           ),
         );
@@ -389,14 +389,14 @@ class _QuoteDetailScreenState extends State<QuoteDetailScreen>
         children: [
           _buildActionButton(
             icon: Icons.share_rounded,
-            label: 'Share',
+            label: 'Aktie',
             color: Colors.white,
             onPressed: _shareQuote,
           ),
           
           _buildActionButton(
             icon: quote.isFavorite ? Icons.favorite : Icons.favorite_border,
-            label: quote.isFavorite ? 'Saved' : 'Save',
+            label: quote.isFavorite ? 'Gespeichert' : 'Speichern',
             // ✅ Use error color for favorite heart (maintains red color)
             color: quote.isFavorite ? colorScheme.error : Colors.white,
             onPressed: _toggleFavorite,
@@ -405,7 +405,7 @@ class _QuoteDetailScreenState extends State<QuoteDetailScreen>
           
           _buildActionButton(
             icon: Icons.content_copy_rounded,
-            label: 'Copy',
+            label: 'Kopieren',
             color: Colors.white,
             onPressed: _copyQuote,
           ),
